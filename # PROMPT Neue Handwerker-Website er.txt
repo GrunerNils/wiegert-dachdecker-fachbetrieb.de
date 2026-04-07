@@ -1,0 +1,196 @@
+# PROMPT: Neue Handwerker-Website erstellen
+
+## Kontext & Auftrag
+Erstelle eine **conversion-optimierte Verkaufs-Website** für einen lokalen Handwerksbetrieb.
+Die Seite soll wie eine Agentur-Website aussehen, Vertrauen aufbauen und direkt Anfragen generieren.
+Kein generisches Design – Premium-Qualität, die der Kunde stolz zeigen kann.
+
+---
+
+## Pflicht: Informationen zuerst sammeln
+
+Bevor du anfängst, hole dir folgende Infos:
+1. **Alte Website besuchen** → alle Texte, Leistungen, Kontaktdaten, Inhaber, Gründungsjahr kopieren
+2. **Google Maps / Bewertungsportale** → echte Kundenstimmen (Text + Sterne) suchen
+3. **Bilder-Ordner** prüfen → alle vorhandenen Projektfotos und das Logo einlesen (visuell ansehen)
+4. Alle 6 Projektfotos sichten und das schönste als Hero-Hintergrundbild wählen
+
+---
+
+## Output-Dateien
+- `index.html` – Hauptseite (alles in einer Datei, kein Build-System)
+- `impressum.html` – vollständiges Impressum (Daten von alter Website kopieren)
+- `datenschutz.html` – vollständige Datenschutzerklärung (Daten von alter Website kopieren)
+
+**Keine externen Links zur alten Website.** Impressum & Datenschutz vollständig selbst einbauen.
+
+---
+
+## Tech-Stack
+- Reines HTML + CSS (in `<style>`-Tag) + Vanilla JS
+- **Google Fonts:** `Barlow Condensed` (Headlines) + `DM Sans` (Fließtext)
+- Kein Tailwind, kein Framework, kein Build-System
+- Alle Bilder mit relativem Pfad einbinden
+- Eine einzige HTML-Datei → im Browser direkt öffenbar
+
+---
+
+## Design-System
+
+### Farben
+```css
+--navy:  #0d0d1f   /* Haupthintergrund dunkel */
+--red:   #c0392b   /* Akzentfarbe (Branche anpassen: Dachdecker = Ziegelrot) */
+--red2:  #a93226   /* Hover-Zustand */
+--cream: #f4f0e8   /* Helle Sections */
+--warm:  #e8e2d6   /* Borders, Trennlinien */
+--text:  #2c2c3a   /* Fließtext */
+--muted: #6b6b80   /* Subtexte */
+```
+
+### Typografie
+- Headlines: `Barlow Condensed`, font-weight 800–900, line-height 0.92
+- Body: `DM Sans`, font-weight 300–500, line-height 1.65
+- Section-Labels: 13px, letter-spacing 3px, uppercase, Akzentfarbe
+- Section-Titel: `clamp(40px, 6vw, 64px)`, font-weight 800
+
+---
+
+## Seitenstruktur (exakt in dieser Reihenfolge)
+
+### 1. STICKY HEADER
+- Transparent → wird dunkel beim Scrollen (backdrop-filter blur)
+- Links: **Logo auf weißem Hintergrund** (bg white, rounded, shadow)
+- Mitte: Nav-Links (Barlow Condensed, 17px)
+- Rechts: Roter CTA-Button mit Telefonnummer + Telefon-Icon
+- Mobile: Hamburger-Menü
+
+### 2. HERO
+- Vollbild (min-height: 100vh)
+- Hintergrundbild: bestes Projektfoto mit dunklem Overlay `rgba(13,13,31, 0.82)`
+- Diagonaler Clip-Path-Schnitt unten: `::after { clip-path: polygon(0 100%, 100% 0, 100% 100%) }`
+- Dekoratives geometrisches Rahmen-Element (gedrehtes Rechteck, border in Akzentfarbe)
+- Roter Badge oben: „Ihr [Gewerk] in [Stadt] seit [Jahr]"
+- H1 riesig (clamp 64px–120px), Barlow Condensed 900, weiß + Akzentfarbe
+- Subtext grau, max-width 520px
+- 2 Buttons: Primär (rot, pulsierend) + Ghost (weißer Border)
+- Trust-Zeile unten: 3 Checkmarks (Kostenlose Einschätzung · 24h Rückmeldung · Eigenes Gerüst)
+
+### 3. STATS-STREIFEN
+- Dunkles Navy, 4 Spalten
+- Große rote Zahlen (Barlow Condensed 64px): Jahre / Projekte / 24h / ✓ Eigenes Gerüst
+- Animierter Zähler (count-up via IntersectionObserver)
+
+### 4. PROBLEM → LÖSUNG
+- Cream-Hintergrund
+- 3 Karten nebeneinander (grid, gap 24px)
+- Karten: weiß, border-radius 16px, border 1.5px, box-shadow
+- Hover: translateY(-6px), border wird rot
+- Nummerierter roter Kreis (01 / 02 / 03) statt Symbol
+- Problem-Titel (Barlow Condensed 26px)
+- Lösung-Box: hellroter Hintergrund, Häkchen-Icon in rotem Kreis
+
+### 5. LEISTUNGEN
+- Navy-Hintergrund
+- Großer wasserzeichen-ähnlicher Text im Hintergrund (opacity 0.025)
+- 3×3 Grid, gap 20px
+- Karten: abgerundete Ecken (16px), semi-transparenter Hintergrund
+- Hover: border wird rot, translateY(-5px), stärkerer Schatten
+- Icon: **volles Rot** als Hintergrund (52×52px, border-radius 14px), weißes SVG-Icon
+- Titel weiß (Barlow Condensed 22px), Body rgba(255,255,255,.6)
+- CTA-Button darunter: „Jetzt Angebot anfordern"
+
+### 6. REFERENZEN / GALERIE
+- Cream-Hintergrund
+- CSS Grid: 3 Spalten, 2 Zeilen, erstes Bild `grid-row: span 2`
+- Hover: Bild zoomt leicht (scale 1.07), dunkles Overlay mit Beschriftung erscheint
+- Alt-Texte: „[Leistung] [Stadt]" für SEO
+
+### 7. BEWERTUNGEN
+- Navy-Hintergrund
+- 3 Karten nebeneinander
+- Große Anführungszeichen als Dekor-Element (::before, opacity 0.2)
+- Sterne in Gelb (★★★★★)
+- Kursiver Review-Text, Reviewer-Avatar (roter Kreis mit Initiale)
+
+### 8. WARUM WIR? (Split-Screen)
+- Links: Projektfoto (volle Höhe, Hover zoomt), roter Badge „Seit [Jahr] in [Stadt]"
+- Rechts: Navy-Hintergrund, nummerierte USPs (01–05)
+- USP-Nummern in großer Schrift, gedämpfte Akzentfarbe (opacity 0.35)
+
+### 9. CTA-BLOCK
+- Volle Breite, Akzentfarbe (rot)
+- Diagonales Overlay-Element (clip-path)
+- Links: Headline + Subtext
+- Rechts: 2 Buttons (weiß + outline weiß)
+
+### 10. KONTAKT
+- Cream-Hintergrund
+- 2-Spalten: links Kontaktinfos (mit Icon-Buttons in Navy), rechts Formular
+- Formular: Navy-Hintergrund, dunkle Inputs
+- **Maximal 4 Felder:** Name · Telefon · Leistung (Dropdown) · Nachricht (optional)
+- Submit-Button: volle Breite, rot
+- Nach Absenden: Erfolgs-Meldung einblenden (kein Page-Reload)
+
+### 11. STANDORT / GOOGLE MAPS
+- Cream-Hintergrund mit Section-Titel
+- **Side-by-Side Layout:** Links Infokarte (Navy, 300px breit) · Rechts Google Maps iframe
+- Karte: border-radius 20px, box-shadow
+- Infokarte: Adresse, Telefon, E-Mail, Einsatzgebiet (je mit rotem Punkt)
+
+### 12. FOOTER
+- Fast-Schwarz (#080812)
+- 3 Spalten: Firmenname + Tagline + Kontakt · Leistungen · Unternehmen/Links
+- Unten: Copyright + Links zu Impressum & Datenschutz (lokal, keine externen Links)
+
+---
+
+## Pflicht-Features
+
+### Mobile First
+- Sticky „Jetzt anrufen"-Button fixed am unteren Bildschirmrand (nur Mobile, z-index 200)
+- Hamburger-Menü ab 768px
+- Alle Grids fallen auf 1 Spalte zusammen
+- Große Touch-Targets (min 48px)
+
+### WhatsApp-Button
+- Grüner Kreis (60px), fixed bottom-right, z-index 200
+- Über dem mobilen Anruf-Button positioniert
+- Puls-Animation
+- Link: `https://wa.me/49XXXXXXXXXX?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Angebot.`
+
+### Scroll-Reveal Animationen
+- Alle Sections mit `.reveal` (fade + translateY), `.reveal-left`, `.reveal-right`
+- IntersectionObserver, threshold 0.12
+- Delay-Klassen für gestaffelte Karten (.delay-1 bis .delay-6)
+
+### SEO
+- `<title>`: „[Gewerk] [Stadt] – [Firmenname]"
+- `<meta description>`: Kernleistungen + Stadt + USP + CTA
+- H1 nur einmal, mit Stadt + Leistung
+- Alle H2 mit relevanten Keywords
+- Alle Bilder mit beschreibendem `alt`-Text „[Leistung] [Stadt]"
+- Stadt mehrfach sinnvoll im Text erwähnt
+
+---
+
+## Impressum & Datenschutz (impressum.html / datenschutz.html)
+- Gleiches Header/Footer-Design wie index.html
+- Logo oben links (weißer Hintergrund, rounded)
+- „Zurück zur Startseite"-Link oben rechts
+- Alle Pflichtangaben von der alten Website übernehmen
+- Keine externen Links zur alten Domain
+
+---
+
+## Qualitäts-Checkliste vor Abgabe
+- [ ] Ist sofort klar was die Firma macht und wo sie ist?
+- [ ] Sind mindestens 3 CTAs auf der Seite verteilt?
+- [ ] Ist die Telefonnummer überall klickbar (`tel:`)?
+- [ ] Lädt die Seite ohne Build-System direkt im Browser?
+- [ ] Alle Bilder vorhanden und korrekte relative Pfade?
+- [ ] Mobile: Sticky-Button sichtbar?
+- [ ] WhatsApp-Button vorhanden?
+- [ ] Impressum & Datenschutz lokal verlinkt (keine alte Domain)?
+- [ ] Formular zeigt Erfolgsmeldung nach Absenden?
+- [ ] Keine leeren CSS-Rulesets?
